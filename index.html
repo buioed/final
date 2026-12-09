@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HIDE & PEEK 60241135 김가영</title>
+
+    <link rel="stylesheet" href="./style/reset.css" />
+    <link rel="stylesheet" href="./style/style.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="./js/script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- 포스터 틀 : 브라우저 창 크기에 맞춰 줄어듦 (script.js) -->
+    <div class="poster-shell">
+      <!-- 포스터 : MacBook Pro 14 기준 1512 × 982 -->
+      <section class="poster">
+        <!-- ===================== 배경 ===================== -->
+        <!-- 사진 양옆 빈 곳을 채우는 흐린 사진 -->
+        <div class="photo-fill"></div>
+        <!-- 도시 사진 -->
+        <div class="photo city"></div>
+
+        <!-- 거대 토끼 (술래) : 친구들이 숨은 뒤 등장해서 찾아다님
+             눈동자를 따로 굴리려고 svg를 그대로 넣음 (assets/bunny.svg와 같은 그림) -->
+        <div class="bunny">
+          <svg class="bunny-figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 900" role="img" aria-label="둥근 귀와 흰 타원 눈의 보라색 대왕토끼">
+  <!-- 사진 레퍼런스의 단색 실루엣: 외곽선, 귀 안쪽, 볼, 배 음영 없음 -->
+  <!-- 머리와 몸은 목이나 볼의 경계 없이 하나의 세로 타원으로 연결 -->
+  <g fill="#5847ff">
+    <path class="bunny-silhouette" d="M255 207
+      C238 207 227 211 219 211
+      C231 151 232 54 204 25 C184 9 162 20 149 55
+      C126 116 130 196 151 248
+      C158 266 148 278 135 299
+      C93 366 75 444 75 520
+      C75 693 156 833 255 833
+      C354 833 435 693 435 520
+      C435 415 411 321 366 263
+      C353 246 349 241 356 220
+      C380 156 409 79 383 38 C369 17 346 17 326 49
+      C301 91 290 151 294 192
+      C296 215 276 207 255 207Z"/>
+<path d="M179 782C157 809 138 834 104 846 79 859 79 883 105 887 143 891 193 851 229 816Z"/>
+    <path d="M330 782C352 809 371 834 405 846 430 859 430 883 404 887 366 891 316 851 280 816Z"/>
+  </g>
+  <!-- 흰 링 안의 진한 파랑 타원. 캐릭터 자체를 단색 그래픽으로 유지 -->
+  <g class="bunny-face">
+    <g class="eye eye-l">
+      <ellipse cx="192" cy="350" rx="36" ry="52" fill="#160bc5"/>
+      <ellipse cx="192" cy="350" rx="29" ry="44" fill="#ffffff"/>
+      <g class="pupil-look"><g class="pupil-aim">
+        <ellipse cx="192" cy="350" rx="21" ry="35" fill="#160bc5"/>
+      </g></g>
+    </g>
+    <g class="eye eye-r">
+      <ellipse cx="318" cy="350" rx="36" ry="52" fill="#160bc5"/>
+      <ellipse cx="318" cy="350" rx="29" ry="44" fill="#ffffff"/>
+      <g class="pupil-look"><g class="pupil-aim">
+        <ellipse cx="318" cy="350" rx="21" ry="35" fill="#160bc5"/>
+      </g></g>
+    </g>
+    <!-- 小さな Y 字の鼻と口 -->
+    <path class="mouth-smile" d="M233 393L255 410 277 393M255 410L255 429" fill="none" stroke="#160bc5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse class="mouth-o" cx="255" cy="420" rx="10" ry="13" fill="#160bc5"/>
+    <path class="eye-happy eye-happy-l" d="M163 359Q192 315 221 359" fill="none" stroke="#160bc5" stroke-width="8" stroke-linecap="round"/>
+    <path class="eye-happy eye-happy-r" d="M289 359Q318 315 347 359" fill="none" stroke="#160bc5" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <circle class="bunny-shoulder" cx="399" cy="510" r="1" fill="none"/>
+  <circle class="bunny-shoulder-left" cx="111" cy="510" r="1" fill="none"/>
+</svg>
+          
+        </div>
+
+        <!-- 앞 건물 : 같은 사진을 건물 모양으로 잘라서 위에 덮음 → 친구들이 이 뒤로 숨음 -->
+        <div class="photo foreground"></div>
+        <div class="photo foreground-right"></div>
+        <div class="fill-left"></div>
+
+        <!-- ===================== 포스터 글자 ===================== -->
+        <header class="masthead">
+          <span>SEONGSU PEEK GALLERY</span>
+          <span>A PLAYFUL TAKEOVER OF THE CITY</span>
+          <span>EXHIBITION / 2026—27</span>
+        </header>
+
+        <div class="heading">
+          <p class="eyebrow">도시가 놀이터가 되는 순간</p>
+          <h1>
+            <span class="hide">HIDE<span class="amp">&amp;</span></span>
+            <span class="peek-word">PEEK<span class="asterisk">✳</span></span>
+          </h1>
+        </div>
+
+        <!-- 날짜 스티커 -->
+        <div class="date-sticker">
+          <span>COME OUT,<br />COME OUT!</span>
+          <strong>12.12<span>—</span>01.31</strong>
+          <small>2026 — 2027</small>
+        </div>
+
+        <p class="side-note">LOOK CLOSER. THEY'RE EVERYWHERE.</p>
+
+        <!-- 소개 글 -->
+        <div class="story">
+          <span class="story-label">A LITTLE HIDE. A BIG SURPRISE.</span>
+          <h2>숨바꼭질은<br />아직 끝나지 않았다.</h2>
+          <p>간판 뒤, 빌딩 틈, 익숙한 거리 위.<br />도시를 몰래 차지한 친구들을 만나보세요.</p>
+        </div>
+
+        <!-- 꾸밈 요소 -->
+        <div class="orbit orbit-one">✦</div>
+        <div class="orbit orbit-two">✧</div>
+        <div class="orbit orbit-three">✳</div>
+        <div class="planet"></div>
+        <span class="scribble">hello,<br />stranger!</span>
+
+
+        <!-- 사진 속 신호등에 겹쳐지는 실제 동작 신호. 신호등 또는 안내 버튼으로 다시 시작 -->
+        <button class="traffic-control traffic-photo" aria-label="빨간불로 바꾸기"><span class="lamp lamp-red"></span><span class="lamp lamp-amber"></span><span class="lamp lamp-green"></span></button>
+        <div class="traffic-photo traffic-secondary" aria-hidden="true"><span class="lamp lamp-red"></span><span class="lamp lamp-amber"></span><span class="lamp lamp-green"></span></div><div class="traffic-photo traffic-side-left" aria-hidden="true"><span class="lamp lamp-red"></span><span class="lamp lamp-amber"></span><span class="lamp lamp-green"></span></div><div class="traffic-photo traffic-side-right" aria-hidden="true"><span class="lamp lamp-red"></span><span class="lamp lamp-amber"></span><span class="lamp lamp-green"></span></div>
+        <button class="traffic-control signal-note"><span class="signal-state">초록불 · 움직여도 돼!</span><span class="signal-caption">잠시 후 토끼가 나타나요</span></button>
+        <p class="signal-announcement" role="status" aria-live="polite"></p>
+
+        <!-- ===================== 숨은 친구 4명 ===================== -->
+        <!-- data-friend : script.js에서 어떤 친구인지 구분하는 이름 -->
+        <button class="friend float" data-friend="float" aria-label="FLOAT / 둥실이">
+          <span class="motion">
+            <!-- 둥실이는 팔을 날개처럼 퍼덕이려고 svg를 그대로 넣음 (assets/float.svg와 같은 그림) -->
+            <svg class="float-figure" viewBox="0 0 220 260">
+              <g fill="#ff981c">
+                <!-- 몸 -->
+                <path d="M77 84C89 61 72 47 58 48 31 51 27 20 52 15 89 8 115 44 103 77 120 81 127 48 133 30 142 5 170 13 161 37 154 54 142 77 137 95 161 122 199 161 185 201 173 244 114 255 71 232 20 206 36 152 62 121Z" />
+                <!-- 팔 = 날개 (몸 위에 그려서 퍼덕일 때 다 보임) -->
+                <path class="float-arm-l" d="M58 132Q10 116 9 149C6 171 24 171 29 151L52 165Z" />
+                <path class="float-arm-r" d="M171 143Q211 118 213 151C214 174 199 172 195 153L180 173Z" />
+              </g>
+              <!-- 눈 · 입 -->
+              <g fill="#fff3c5">
+                <g class="face-eyes"><ellipse cx="94" cy="149" rx="5" ry="8" />
+                <ellipse cx="125" cy="147" rx="5" ry="8" /></g><g class="face-startled" fill="#fff3c5"><ellipse cx="94" cy="148" rx="7" ry="11"/><ellipse cx="125" cy="146" rx="7" ry="11"/><ellipse cx="110" cy="178" rx="7" ry="10"/></g>
+                <path class="mouth-cheer" d="M91 171Q110 184 131 166L126 186Q105 201 91 171Z" />
+              </g>
+              <!-- 바람 선 -->
+              <path d="M25 69Q2 89 23 110M186 61Q211 84 193 105" fill="none" stroke="#ff981c" stroke-width="8" stroke-linecap="round" />
+            <path class="mouth-sad" d="M94 184Q109 166 125 180" fill="none" stroke="#fff3c5" stroke-width="6" stroke-linecap="round"/><path class="mouth-sad" d="M137 155Q128 170 137 172Q146 170 137 155Z" fill="#8fdcf4"/></svg>
+          </span>
+          <span class="friend-label">FLOAT / 둥실이</span>
+        </button>
+        <button class="friend noodle" data-friend="noodle" aria-label="NOODLE / 누들">
+          <span class="motion">
+            <!-- 누들은 팔 · 다리를 따로 움직이려고 svg를 그대로 넣음 (assets/noodle.svg와 같은 그림) -->
+            <svg class="noodle-figure" viewBox="0 0 330 500">
+              <g fill="#ff595d">
+                <!-- 뒤쪽 팔 · 다리를 먼저 그려야 몸 뒤로 숨음 -->
+                <path class="noodle-arm-left" d="M133 255C91 216 56 208 28 249" fill="none" stroke="#ff595d" stroke-width="39" stroke-linecap="round" />
+                <!-- 달릴 때는 무릎과 발목을 굽혀 양발을 번갈아 내딛는 다리 사용 -->
+                <g class="noodle-run-legs" fill="none" stroke="#ff595d" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path class="stride-leg-back" d="M194 363Q156 394 127 410" />
+                  <path class="stride-leg-front" d="M225 363Q267 397 286 433" />
+                </g>
+                <path class="noodle-leg-left" d="M175 363C165 419 106 422 89 402 73 382 48 399 59 422 84 480 173 465 213 386Z" />
+                <path class="noodle-leg-right" d="M245 358C249 392 277 426 288 461 300 502 265 511 249 476L206 389Z" />
+                <path class="noodle-arm-right" d="M237 281C286 303 332 245 299 214Q285 200 274 204" fill="none" stroke="#ff595d" stroke-width="30" stroke-linecap="round" />
+                <!-- 몸 -->
+                <path d="M134 128C71 124 67 204 109 274 147 338 159 392 221 386 294 378 290 315 250 265 217 226 234 176 203 146L191 116C199 85 253 47 219 20 189-5 130 13 124 45 119 72 147 77 159 59 171 40 192 42 185 60 177 81 143 95 134 128Z" />
+              </g>
+              <!-- 눈 · 입 -->
+              <g fill="#3822df">
+                <g class="face-eyes"><ellipse cx="147" cy="194" rx="10" ry="17" transform="rotate(-15 147 194)" />
+                <ellipse cx="190" cy="180" rx="10" ry="17" transform="rotate(-15 190 180)" /></g><g class="face-startled" fill="#3822df"><ellipse cx="147" cy="191" rx="12" ry="20"/><ellipse cx="190" cy="177" rx="12" ry="20"/><ellipse cx="179" cy="231" rx="10" ry="14"/></g>
+                <path class="mouth-cheer" d="M162 223Q183 207 202 220C197 249 177 258 162 223Z" />
+              </g>
+              <path class="mouth-cheer" d="M176 230L183 235 191 224" fill="#fff3c5" />
+            <path class="mouth-sad" d="M164 236Q180 216 198 230" fill="none" stroke="#3822df" stroke-width="6" stroke-linecap="round" /><path class="mouth-sad" d="M208 190Q198 205 207 209Q219 206 208 190Z" fill="#8fdcf4"/></svg>
+          </span>
+          <span class="friend-label">NOODLE / 누들</span>
+        </button>
+        <button class="friend ufo" data-friend="ufo" aria-label="ORBI / 오비">
+          <span class="motion"><img src="./assets/ufo.svg" /></span>
+          <span class="friend-label">ORBI / 오비</span>
+        </button>
+        <button class="friend star" data-friend="star" aria-label="SPARK / 스파크">
+          <span class="motion"><img src="./assets/star.svg" /></span>
+          <span class="friend-label">SPARK / 스파크</span>
+        </button>
+
+        <!-- ===================== 토끼 팔 + 손 ===================== -->
+        <!-- 팔은 svg 곡선 (그림자 · 팔 · 하이라이트 3겹), 모양은 script.js에서 그림 -->
+        <svg class="reach" viewBox="0 0 1512 982">
+          <path id="arm-shadow" d="" />
+          <path id="arm" d="" />
+          <path id="arm-highlight" d="" />
+        </svg>
+        <img class="hand" src="./assets/hand.svg" />
+
+        <!-- ===================== 작은 전시장 팝업창 ===================== -->
+        <!-- 잡힌 친구가 이 문 안으로 들어감 → 벽 액자에 하나씩 걸림 -->
+        <div class="mini-gallery">
+          <div class="mini-bar">
+            <i></i><i></i><i></i>
+            <span>PEEK GALLERY 2F</span>
+          </div>
+          <div class="mini-room">
+            <span class="mini-frame frame-float"><img src="./assets/float.svg" /></span>
+            <span class="mini-frame frame-noodle"><img src="./assets/noodle.svg" /></span>
+            <span class="mini-frame frame-ufo"><img src="./assets/ufo.svg" /></span>
+            <span class="mini-frame frame-star"><img src="./assets/star.svg" /></span>
+            <span class="mini-door"></span>
+            <span class="mini-floor"></span>
+          </div>
+          <p class="mini-caption">입장 중…</p>
+        </div>
+
+        <!-- ===================== 전시장 안 (네 친구를 다 모으면) ===================== -->
+        <section class="finale-hall">
+          <div class="hall-spots"></div>
+
+          <div class="hall-head">
+            <span>SEONGSU PEEK GALLERY 2F — NOW OPEN</span>
+            <h2>숨바꼭질이 끝나고,<br />전시가 시작됩니다.</h2>
+            <p>거리에 숨어 있던 친구들이 모두 전시장에 걸렸어요.</p>
+          </div>
+
+          <div class="hall-works">
+            <figure class="hall-work work-1">
+              <div class="hall-frame"><img src="./assets/float.svg" /></div>
+              <figcaption><strong>FLOAT</strong><span>둥실이 · Digital character, 2026</span></figcaption>
+            </figure>
+            <figure class="hall-work work-2">
+              <div class="hall-frame"><img src="./assets/noodle.svg" /></div>
+              <figcaption><strong>NOODLE</strong><span>누들 · Digital character, 2026</span></figcaption>
+            </figure>
+            <figure class="hall-work work-3">
+              <div class="hall-frame"><img src="./assets/ufo.svg" /></div>
+              <figcaption><strong>ORBI</strong><span>오비 · Digital character, 2026</span></figcaption>
+            </figure>
+            <figure class="hall-work work-4">
+              <div class="hall-frame"><img src="./assets/star.svg" /></div>
+              <figcaption><strong>SPARK</strong><span>스파크 · Digital character, 2026</span></figcaption>
+            </figure>
+          </div>
+
+          <img class="hall-hand" src="./assets/hand.svg" />
+          <button class="hall-back">다시 거리로 ↺</button>
+        </section>
+
+        <!-- 안내 문구 -->
+        <p class="interaction-hint">
+          <span>✳</span> 빨간불! 멈춘 친구를 찾아 눌러보세요.<br />
+          <small>거대 토끼가 살짝 데려옵니다.</small>
+        </p>
+
+        <div class="bottom-title">THE CITY IS OUR PLAYGROUND.</div>
+
+        <!-- ===================== 아래 전시 정보 띠 ===================== -->
+        <footer class="exhibition-info">
+          <div class="exhibition-name">
+            <strong>HIDE &amp; PEEK</strong>
+            <span>빌딩 사이에 숨어 사는 작은 친구들</span>
+          </div>
+          <div>
+            <span class="info-label">WHEN</span>
+            <strong>2026.12.12 — 2027.01.31</strong>
+            <span>11:00–20:00 · 월요일 휴관</span>
+          </div>
+          <div>
+            <span class="info-label">WHERE</span>
+            <strong>성수 피크 갤러리 2F</strong>
+            <span>서울 성동구 성수이로 00 · 성수역 3번 출구 도보 5분</span>
+          </div>
+          <div>
+            <span class="info-label">HOW TO VISIT</span>
+            <strong>현장 발권 · 온라인 사전 예약</strong>
+            <span>성인 12,000원 · 학생 9,000원 · 미취학 아동 무료</span>
+          </div>
+          <button class="gallery-button"><span class="gallery-button-label">전시 들여다보기</span> <span>＋</span></button>
+        </footer>
+
+        <!-- 맨 아래 줄 : 주최 · 주관 · 후원 / 문의처 · 웹사이트 / 만든 사람 -->
+        <div class="credits">
+          <span><b>주최</b> 성수 피크 갤러리</span>
+          <span><b>주관</b> HIDE &amp; PEEK 프로젝트팀</span>
+          <span><b>후원</b> 명지대학교 디자인학부</span>
+          <span><b>문의</b> hello@hideandpeek.kr · 02-1234-5678 · www.hideandpeek.kr</span>
+          <span>가상 전시 프로젝트 · 60241135 김가영 · PHOTO JOSH HILD / UNSPLASH</span>
+          <button class="motion-toggle">움직임 멈추기</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 캐릭터 소개창 (잡은 친구) ===================== -->
+    <dialog class="friend-dialog">
+      <button class="close">×</button>
+      <div class="dialog-art"><img class="friend-portrait" src="./assets/float.svg" /></div>
+      <div class="dialog-copy">
+        <span class="dialog-kicker">FOUND YOU! / 숨어 사는 친구들</span>
+        <h2 class="friend-name">FLOAT</h2>
+        <p class="korean-name"></p>
+        <p class="friend-description"></p>
+        <dl>
+          <dt>발견 장소</dt>
+          <dd class="friend-home"></dd>
+          <dt>작품</dt>
+          <dd>Digital character / 2026</dd>
+        </dl>
+        <button class="release-button">전시장에 걸어두기</button>
+      </div>
+    </dialog>
+
+    <!-- ===================== 전시 소개창 (전시 들여다보기) ===================== -->
+    <dialog class="gallery-dialog">
+      <button class="close">×</button>
+      <span class="dialog-kicker">WELCOME TO THE PEEK GALLERY</span>
+      <h2>액자 밖으로<br />도망친 전시.</h2>
+      <p class="gallery-intro">
+        거리에 숨어 있던 친구들이 전시장으로 들어왔습니다.<br />
+        벽 틈과 작품 뒤를 잘 살펴보세요. 숨바꼭질은 계속됩니다.
+      </p>
+
+      <div class="gallery-rooms">
+        <article class="room-1">
+          <div><img src="./assets/bunny.svg" /></div>
+          <h3>PEEK</h3>
+          <p>익숙한 도시 사진 속에 숨어든<br />낯설고 커다란 존재들.</p>
+        </article>
+        <article class="room-2">
+          <div><img src="./assets/float.svg" /><img src="./assets/star.svg" /></div>
+          <h3>FRIENDS</h3>
+          <p>크기도 성격도 다른 친구들의<br />캐릭터 원화와 스케치.</p>
+        </article>
+        <article class="room-3">
+          <div><img src="./assets/hand.svg" /></div>
+          <h3>GIANT BUNNY</h3>
+          <p>전시장 밖까지 뻗어 나온<br />거대한 손 조형물 포토존.</p>
+        </article>
+      </div>
+
+      <div class="gallery-details">
+        성수 피크 갤러리 2F · 2026.12.12–2027.01.31<br />
+        11:00–20:00 / 월요일 휴관 · 성인 12,000원 / 학생 9,000원 · 현장 발권 · 온라인 사전 예약<br />
+        주최 성수 피크 갤러리 · 주관 HIDE &amp; PEEK 프로젝트팀 · 후원 명지대학교 디자인학부 · 문의 hello@hideandpeek.kr
+      </div>
+    </dialog>
+  </body>
+</html>

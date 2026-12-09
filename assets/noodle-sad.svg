@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 500">
+              <g fill="#ff595d">
+                <!-- 뒤쪽 팔 · 다리를 먼저 그려야 몸 뒤로 숨음 -->
+                <path class="noodle-arm-left" d="M133 255C91 216 56 208 28 249" fill="none" stroke="#ff595d" stroke-width="39" stroke-linecap="round" />
+                <path class="noodle-leg-left" d="M175 363C165 419 106 422 89 402 73 382 48 399 59 422 84 480 173 465 213 386Z" />
+                <path class="noodle-leg-right" d="M245 358C249 392 277 426 288 461 300 502 265 511 249 476L206 389Z" />
+                <path class="noodle-arm-right" d="M237 281C286 303 332 245 299 214Q285 200 274 204" fill="none" stroke="#ff595d" stroke-width="30" stroke-linecap="round" />
+                <!-- 몸 -->
+                <path d="M134 128C71 124 67 204 109 274 147 338 159 392 221 386 294 378 290 315 250 265 217 226 234 176 203 146L191 116C199 85 253 47 219 20 189-5 130 13 124 45 119 72 147 77 159 59 171 40 192 42 185 60 177 81 143 95 134 128Z" />
+              </g>
+              <!-- 눈 · 입 -->
+              <g fill="#3822df">
+                <ellipse cx="147" cy="194" rx="10" ry="17" transform="rotate(-15 147 194)" />
+                <ellipse cx="190" cy="180" rx="10" ry="17" transform="rotate(-15 190 180)" />
+                <path d="M164 236Q180 216 198 230" fill="none" stroke="#3822df" stroke-width="6" stroke-linecap="round" />
+              </g>
+              
+            <path d="M208 190Q198 205 207 209Q219 206 208 190Z" fill="#8fdcf4"/></svg>

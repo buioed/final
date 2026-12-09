@@ -1,0 +1,45 @@
+<svg class="bunny-figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 900" role="img" aria-label="둥근 귀와 흰 타원 눈의 보라색 대왕토끼">
+  <!-- 사진 레퍼런스의 단색 실루엣: 외곽선, 귀 안쪽, 볼, 배 음영 없음 -->
+  <!-- 머리와 몸은 목이나 볼의 경계 없이 하나의 세로 타원으로 연결 -->
+  <g fill="#5847ff">
+    <path class="bunny-silhouette" d="M255 207
+      C238 207 227 211 219 211
+      C231 151 232 54 204 25 C184 9 162 20 149 55
+      C126 116 130 196 151 248
+      C158 266 148 278 135 299
+      C93 366 75 444 75 520
+      C75 693 156 833 255 833
+      C354 833 435 693 435 520
+      C435 415 411 321 366 263
+      C353 246 349 241 356 220
+      C380 156 409 79 383 38 C369 17 346 17 326 49
+      C301 91 290 151 294 192
+      C296 215 276 207 255 207Z"/>
+<path d="M179 782C157 809 138 834 104 846 79 859 79 883 105 887 143 891 193 851 229 816Z"/>
+    <path d="M330 782C352 809 371 834 405 846 430 859 430 883 404 887 366 891 316 851 280 816Z"/>
+  </g>
+  <!-- 흰 링 안의 진한 파랑 타원. 캐릭터 자체를 단색 그래픽으로 유지 -->
+  <g class="bunny-face">
+    <g class="eye eye-l">
+      <ellipse cx="192" cy="350" rx="36" ry="52" fill="#160bc5"/>
+      <ellipse cx="192" cy="350" rx="29" ry="44" fill="#ffffff"/>
+      <g class="pupil-look"><g class="pupil-aim">
+        <ellipse cx="192" cy="350" rx="21" ry="35" fill="#160bc5"/>
+      </g></g>
+    </g>
+    <g class="eye eye-r">
+      <ellipse cx="318" cy="350" rx="36" ry="52" fill="#160bc5"/>
+      <ellipse cx="318" cy="350" rx="29" ry="44" fill="#ffffff"/>
+      <g class="pupil-look"><g class="pupil-aim">
+        <ellipse cx="318" cy="350" rx="21" ry="35" fill="#160bc5"/>
+      </g></g>
+    </g>
+    <!-- 小さな Y 字の鼻と口 -->
+    <path class="mouth-smile" d="M233 393L255 410 277 393M255 410L255 429" fill="none" stroke="#160bc5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse opacity="0" cx="255" cy="420" rx="10" ry="13" fill="#160bc5"/>
+    <path opacity="0" d="M163 359Q192 315 221 359" fill="none" stroke="#160bc5" stroke-width="8" stroke-linecap="round"/>
+    <path opacity="0" d="M289 359Q318 315 347 359" fill="none" stroke="#160bc5" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <circle class="bunny-shoulder" cx="399" cy="510" r="1" fill="none"/>
+  <circle class="bunny-shoulder-left" cx="111" cy="510" r="1" fill="none"/>
+</svg>
